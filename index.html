@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="PHONESHOP — Zamonaviy premium smartfonlar do'koni va katalogi. Apple iPhone, Samsung Galaxy, Xiaomi, Google Pixel, OnePlus, Honor, Huawei, Asus ROG, Poco, Realme va Nothing smartfonlari." />
+  <title>PHONESHOP — Premium Smartfonlar Do'koni va Katalogi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="PHONESHOP Bosh sahifa">
+        <span class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="3" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+        </span>
+        <span class="logo-text">PHONE<span>SHOP</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="Asosiy menyu">
+        <a href="#catalog" class="nav-link" data-nav-filter="all">Katalog</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false">
+            Brendlar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <button type="button" data-brand-jump="Apple">Apple (iPhone)</button>
+            <button type="button" data-brand-jump="Samsung">Samsung</button>
+            <button type="button" data-brand-jump="Xiaomi">Xiaomi</button>
+            <button type="button" data-brand-jump="Google Pixel">Google Pixel</button>
+            <button type="button" data-brand-jump="OnePlus">OnePlus</button>
+            <button type="button" data-brand-jump="Honor">Honor</button>
+            <button type="button" data-brand-jump="Huawei">Huawei</button>
+            <button type="button" data-brand-jump="Asus ROG">Asus ROG</button>
+            <button type="button" data-brand-jump="Poco">Poco</button>
+            <button type="button" data-brand-jump="Realme">Realme</button>
+            <button type="button" data-brand-jump="Nothing">Nothing</button>
+          </div>
+        </div>
+        <a href="#catalog" class="nav-link" id="navDealsLink">Chegirmalar</a>
+        <a href="#footer" class="nav-link">Aloqa</a>
+      </nav>
+
+      <!-- Live Search Bar -->
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Model yoki brend qidiring (masalan: iPhone 16)..."
+          autocomplete="off"
+          aria-label="Smartfon qidirish"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Qidiruvni tozalash" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navbar Right Actions -->
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Tungi va kunduzgi rejimni almashtirish" title="Mavzuni o'zgartirish">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" id="wishlistBtn" class="icon-btn badge-btn" aria-label="Sevimlilar ro'yxati" title="Sevimlilar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" id="cartBtn" class="icon-btn badge-btn cart-pill" aria-label="Savatcha" title="Savatcha">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-label">Savat</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <button type="button" id="burgerBtn" class="icon-btn burger-btn" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-search-wrap">
+        <input type="search" id="mobileSearchInput" placeholder="Smartfon qidirish..." aria-label="Mobil qidiruv" />
+      </div>
+      <div class="mobile-links">
+        <a href="#catalog" class="mobile-link" data-nav-filter="all">Barcha smartfonlar</a>
+        <a href="#catalog" class="mobile-link" id="mobileDealsLink">Chegirmadagi modellar</a>
+        <div class="mobile-brands-title">Brendlar bo'yicha:</div>
+        <div class="mobile-brands-grid">
+          <button type="button" data-brand-jump="Apple">Apple</button>
+          <button type="button" data-brand-jump="Samsung">Samsung</button>
+          <button type="button" data-brand-jump="Xiaomi">Xiaomi</button>
+          <button type="button" data-brand-jump="Google Pixel">Pixel</button>
+          <button type="button" data-brand-jump="OnePlus">OnePlus</button>
+          <button type="button" data-brand-jump="Honor">Honor</button>
+          <button type="button" data-brand-jump="Huawei">Huawei</button>
+          <button type="button" data-brand-jump="Asus ROG">Asus ROG</button>
+          <button type="button" data-brand-jump="Poco">Poco</button>
+          <button type="button" data-brand-jump="Realme">Realme</button>
+          <button type="button" data-brand-jump="Nothing">Nothing</button>
+        </div>
+        <a href="#footer" class="mobile-link">Aloqa va manzil</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Yangi Flagmanlar Kolleksiyasi • 25% gacha chegirmalar
+          </div>
+          <h1 class="hero-title">
+            Premium Smartfonlar <span class="gradient-text">Yangi Avlodi</span>
+          </h1>
+          <p class="hero-subtitle">
+            Apple iPhone 16 Pro Max, Samsung Galaxy S24 Ultra, Xiaomi 14 Ultra va 90 dan ortiq original flagmanlar. Rasmiy kafolat, eng yaxshi narxlar va aqlli AI maslahatchi xizmati.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary btn-lg">
+              Katalogni ko'rish
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <button type="button" id="heroAiBtn" class="btn btn-glass btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a4 4 0 0 1 4 4v2h2a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3h2V6a4 4 0 0 1 4-4z"/>
+                <circle cx="9.5" cy="13.5" r="1"/>
+                <circle cx="14.5" cy="13.5" r="1"/>
+              </svg>
+              AI Yordamchidan so'rash
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="heroPhoneCount">96+</strong>
+              <span>Original modellar</span>
+            </div>
+            <div class="stat-item">
+              <strong>11</strong>
+              <span>Top jahon brendlari</span>
+            </div>
+            <div class="stat-item">
+              <strong>12 oy</strong>
+              <span>Rasmiy kafolat</span>
+            </div>
+            <div class="stat-item">
+              <strong>24/7</strong>
+              <span>AI Maslahatchi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-label="Mashhur flagmanlar">
+          <div class="showcase-card showcase-main" data-quick-id="1">
+            <span class="showcase-tag">TOP FLAGMAN • -8%</span>
+            <img
+              src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg"
+              alt="iPhone 16 Pro Max"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null;this.src=window.createPhoneFallback('iPhone 16 Pro Max','Apple')"
+            />
+            <div class="showcase-info">
+              <div>
+                <small>Apple</small>
+                <h3>iPhone 16 Pro Max</h3>
+              </div>
+              <div class="showcase-price">
+                <span>$1,199</span>
+                <del>$1,299</del>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-mini-stack">
+            <div class="showcase-card showcase-mini" data-quick-id="16">
+              <span class="showcase-tag">AI &amp; S-Pen</span>
+              <img
+                src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928.jpg"
+                alt="Samsung Galaxy S24 Ultra"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src=window.createPhoneFallback('Galaxy S24 Ultra','Samsung')"
+              />
+              <div class="showcase-mini-text">
+                <h4>Galaxy S24 Ultra</h4>
+                <span>$1,149</span>
+              </div>
+            </div>
+
+            <div class="showcase-card showcase-mini" data-quick-id="32">
+              <span class="showcase-tag">Leica Pro</span>
+              <img
+                src="https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra-new.jpg"
+                alt="Xiaomi 14 Ultra"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src=window.createPhoneFallback('Xiaomi 14 Ultra','Xiaomi')"
+              />
+              <div class="showcase-mini-text">
+                <h4>Xiaomi 14 Ultra</h4>
+                <span>$999</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters Section -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">TO'LIQ KATALOG</span>
+            <h2 class="section-title">Smartfonlarni Tanlang</h2>
+          </div>
+          <div class="catalog-meta">
+            <span id="resultsCount" class="results-pill">96 ta model ko'rsatilmoqda</span>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="controls-panel glass-panel">
+          <div class="brand-filters" id="brandFilters" role="tablist" aria-label="Brendlar bo'yicha filtr">
+            <button type="button" class="brand-chip active" data-brand="all">Barchasi</button>
+            <button type="button" class="brand-chip" data-brand="Apple">Apple (iPhone)</button>
+            <button type="button" class="brand-chip" data-brand="Samsung">Samsung</button>
+            <button type="button" class="brand-chip" data-brand="Xiaomi">Xiaomi</button>
+            <button type="button" class="brand-chip" data-brand="Google Pixel">Google Pixel</button>
+            <button type="button" class="brand-chip" data-brand="OnePlus">OnePlus</button>
+            <button type="button" class="brand-chip" data-brand="Honor">Honor</button>
+            <button type="button" class="brand-chip" data-brand="Huawei">Huawei</button>
+            <button type="button" class="brand-chip" data-brand="Asus ROG">Asus ROG</button>
+            <button type="button" class="brand-chip" data-brand="Poco">Poco</button>
+            <button type="button" class="brand-chip" data-brand="Realme">Realme</button>
+            <button type="button" class="brand-chip" data-brand="Nothing">Nothing</button>
+          </div>
+
+          <div class="sort-controls">
+            <label class="deals-toggle">
+              <input type="checkbox" id="dealsOnlyToggle" />
+              <span>Faqat chegirmalar</span>
+            </label>
+
+            <div class="sort-select-wrap">
+              <label for="sortSelect">Saralash:</label>
+              <select id="sortSelect" aria-label="Narx va ommaboplik bo'yicha saralash">
+                <option value="popular">Ommabop</option>
+                <option value="price-asc">Arzondan qimmatga</option>
+                <option value="price-desc">Qimmatdan arzonga</option>
+                <option value="discount">Chegirmasi katta</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- Empty Search/Filter State -->
+        <div class="empty-state glass-panel" id="emptyState" hidden>
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <h3>Mos smartfon topilmadi</h3>
+          <p>Qidiruv so'rovini o'zgartirib ko'ring yoki barcha filtrlarni tozalang.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-primary">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <span class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+          </span>
+          <span class="logo-text">PHONE<span>SHOP</span></span>
+        </a>
+        <p>
+          O'zbekistondagi eng zamonaviy original smartfonlar katalogi va onlayn do'koni. Barcha mahsulotlar rasmiy IMEI ro'yxatidan o'tgan va 12 oylik kafolat bilan taqdim etiladi.
+        </p>
+        <div class="social-links">
+          <a href="#footer" aria-label="Telegram" title="Telegram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+          </a>
+          <a href="#footer" aria-label="Instagram" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#footer" aria-label="YouTube" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg>
+          </a>
+          <a href="#footer" aria-label="GitHub" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tezkor havolalar</h4>
+        <ul>
+          <li><a href="#top">Bosh sahifa</a></li>
+          <li><a href="#catalog">Barcha smartfonlar</a></li>
+          <li><a href="#catalog" id="footerDealsLink">Maxsus chegirmalar</a></li>
+          <li><button type="button" id="footerWishlistBtn">Sevimlilar ro'yxati</button></li>
+          <li><button type="button" id="footerAiBtn">AI Maslahatchi</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Ommabop brendlar</h4>
+        <ul>
+          <li><button type="button" data-brand-jump="Apple">Apple iPhone</button></li>
+          <li><button type="button" data-brand-jump="Samsung">Samsung Galaxy</button></li>
+          <li><button type="button" data-brand-jump="Xiaomi">Xiaomi &amp; Redmi</button></li>
+          <li><button type="button" data-brand-jump="Google Pixel">Google Pixel</button></li>
+          <li><button type="button" data-brand-jump="Asus ROG">Asus ROG Gaming</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bog'lanish</h4>
+        <ul class="contact-list">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Toshkent sh., Amir Temur shoh ko'chasi, 108</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+998 (71) 200-77-88</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>support@phoneshop.uz</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>Har kuni: 09:00 — 22:00</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footerYear">2026</span> PHONESHOP. Barcha huquqlar himoyalangan.</p>
+      <p class="footer-note">Static Deploy Ready • HTML5, CSS3 &amp; Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="modal-card quick-view-card">
+      <button type="button" class="modal-close" id="qvCloseBtn" aria-label="Oynani yopish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="qv-grid" id="qvContent"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Savatcha" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Savatcha</h3>
+        <span id="cartDrawerSubtitle" class="drawer-sub">0 ta mahsulot</span>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Savatchani yopish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Jami tejov (chegirma):</span>
+          <strong class="savings-text" id="cartSavings">$0</strong>
+        </div>
+        <div class="summary-row total-row">
+          <span>Umumiy summa:</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" id="clearCartBtn" class="btn btn-glass">Tozalash</button>
+        <button type="button" id="checkoutOpenBtn" class="btn btn-primary">Buyurtma berish</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-over Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlistBackdrop" hidden></div>
+  <aside class="drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-label="Sevimlilar" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Sevimlilar</h3>
+        <span id="wishlistDrawerSubtitle" class="drawer-sub">0 ta model</span>
+      </div>
+      <button type="button" class="icon-btn" id="closeWishlistBtn" aria-label="Sevimlilarni yopish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-card checkout-card">
+      <button type="button" class="modal-close" id="checkoutCloseBtn" aria-label="Yopish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div id="checkoutFormWrap">
+        <span class="section-eyebrow">RASMIYLASHTIRISH</span>
+        <h3 id="checkoutTitle" class="checkout-title">Buyurtma ma'lumotlari</h3>
+        <p class="checkout-desc">Ma'lumotlaringizni kiriting, operatorimiz tez orada siz bilan bog'lanadi.</p>
+
+        <div class="checkout-summary-box">
+          <span>Buyurtma tarkibi: <strong id="checkoutCount">0 ta mahsulot</strong></span>
+          <span>To'lov summasi: <strong id="checkoutTotal">$0</strong></span>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-group">
+            <label for="customerName">Ism va familiyangiz *</label>
+            <input type="text" id="customerName" required placeholder="Masalan: Sardorbek Alimov" />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Telefon raqamingiz *</label>
+            <input type="tel" id="customerPhone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label for="customerAddress">Yetkazib berish manzili *</label>
+            <textarea id="customerAddress" rows="2" required placeholder="Shahar, tuman, ko'cha va uy raqami"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="paymentMethod">To'lov usuli</label>
+            <select id="paymentMethod">
+              <option value="Kuryerga naqd / karta">Yetkazib berganda (Naqd / Karta)</option>
+              <option value="Click / Payme">Onlayn to'lov (Click / Payme)</option>
+              <option value="Muddatli to'lov">Muddatli to'lov (12 oygacha)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Buyurtmani tasdiqlash</button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccess" class="checkout-success" hidden>
+        <div class="success-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3>Buyurtmangiz qabul qilindi!</h3>
+        <p id="orderSuccessDetails"></p>
+        <button type="button" id="checkoutDoneBtn" class="btn btn-primary">Xaridni davom ettirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Assistant -->
+  <div class="ai-widget">
+    <div class="ai-chat-window glass-panel" id="aiChatWindow" hidden>
+      <div class="ai-header">
+        <div class="ai-title-wrap">
+          <span class="ai-avatar">AI</span>
+          <div>
+            <h4>PHONESHOP AI Yordamchi</h4>
+            <small><span class="online-dot"></span> 96+ smartfon bazasi ulangan</small>
+          </div>
+        </div>
+        <div class="ai-header-actions">
+          <button type="button" id="aiResetBtn" class="icon-btn-sm" title="Suhbatni yangilash" aria-label="Suhbatni yangilash">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+          </button>
+          <button type="button" id="aiCloseBtn" class="icon-btn-sm" title="Yopish" aria-label="AI oynasini yopish">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ai-messages" id="aiMessages"></div>
+
+      <div class="ai-quick-prompts" id="aiQuickPrompts">
+        <button type="button" data-prompt="500 dollargacha yaxshi telefon tavsiya qil">500$ gacha telefon</button>
+        <button type="button" data-prompt="Eng zo'r kamerali telefon qaysi?">Eng zo'r kamera</button>
+        <button type="button" data-prompt="O'yin uchun telefon kerak">O'yin uchun</button>
+        <button type="button" data-prompt="iPhone va Samsung solishtir">iPhone vs Samsung</button>
+      </div>
+
+      <form class="ai-input-bar" id="aiForm">
+        <input
+          type="text"
+          id="aiInput"
+          placeholder="Byudjet yoki talabingizni yozing..."
+          autocomplete="off"
+          aria-label="AI yordamchiga savol"
+        />
+        <button type="submit" id="aiSendBtn" aria-label="Yuborish">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-fab" id="aiToggleBtn" aria-label="AI Yordamchini ochish">
+      <span class="ai-fab-ring"></span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2a4 4 0 0 1 4 4v2h2a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3h2V6a4 4 0 0 1 4-4z"/>
+        <circle cx="9.5" cy="13.5" r="1.2"/>
+        <circle cx="14.5" cy="13.5" r="1.2"/>
+      </svg>
+      <span class="ai-fab-label">AI Yordamchi</span>
+    </button>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
